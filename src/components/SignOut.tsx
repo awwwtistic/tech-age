@@ -10,7 +10,7 @@ const SignOut = () => {
     >
       <button
         type="submit"
-        className="border border-gray-400 px-4 py-2 text-sm font-semibold rounded-md hover:bg-gray-800 hover:text-white duration-300 ease-in-out"
+        className="border border-line bg-surface px-5 py-2.5 text-sm font-medium text-ink rounded-btn hover:border-ink hoverEffect"
       >
         Sign Out
       </button>

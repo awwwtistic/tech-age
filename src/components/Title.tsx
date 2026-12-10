@@ -7,7 +7,7 @@ interface Props {
 
 const Title = ({ children, className }: Props) => {
   return (
-    <h2 className={twMerge("text-2xl font-semibold", className)}>{children}</h2>
+    <h2 className={twMerge("text-[28px] leading-tight font-medium", className)}>{children}</h2>
   );
 };
 

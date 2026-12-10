@@ -2,8 +2,35 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-canvas text-ink font-sans antialiased;
+  }
+
+  ::selection {
+    background: #ce0e2d;
+    color: #ffffff;
+  }
+}
+
 @layer components {
   .hoverEffect {
     @apply duration-300 ease-in-out;
+  }
+
+  .nav-link {
+    @apply relative text-[13px] font-medium text-ink hover:text-brandRed hoverEffect;
+  }
+
+  .category-tab {
+    @apply whitespace-nowrap border-b-2 border-transparent pb-3 text-[13px] font-medium text-inkMuted hover:text-ink hoverEffect;
+  }
+
+  .category-tab-active {
+    @apply border-ink text-ink;
   }
 }

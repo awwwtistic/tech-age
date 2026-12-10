@@ -46,6 +46,8 @@ export interface ProductData {
   description: string;
   _updatedAt: string;
   ratings: number;
+  isnew: boolean;
+  categories?: string[];
   brand: string;
   _type: "product";
   _id: string;

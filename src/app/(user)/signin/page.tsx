@@ -13,37 +13,68 @@ const SignInPage = async () => {
   if (session?.user) {
     redirect("/");
   }
+
+  const googleEnabled = Boolean(
+    process.env.AUTH_GOOGLE_ID && process.env.AUTH_GOOGLE_SECRET
+  );
+  const githubEnabled = Boolean(
+    process.env.AUTH_GITHUB_ID && process.env.AUTH_GITHUB_SECRET
+  );
+  const demoEnabled = process.env.DEMO_LOGIN === "true";
+  const demoEmails = (process.env.DEMO_EMAILS || "")
+    .split(",")
+    .map((email) => email.trim().toLowerCase())
+    .filter(Boolean);
+
   return (
-    <Container className="py-20 flex flex-col items-center justify-center">
-      <div className="w-[500px] bg-bgLight p-10 rounded-lg shadow-sm shadow-darkOr/50">
-        <div className="mb-5">
-          <h2 className="text-xl font-bold">Oauth sign in</h2>
-          <div className="flex items-center gap-3 mt-2">
-            <form
-              action={async () => {
-                "use server";
-                await signIn("google", { redirectTo: "/" });
-              }}
-              className="flex items-center gap-1 border border-blue-500 font-semibold bg-blue-50 px-2 py-1.5 rounded-md hover:bg-blue-800 hover:text-white duration-300 ease-in-out"
-            >
-              <Image src={googleImage} alt="googleImage" className="w-8" />
-              <button type="submit">Signin with Google</button>
-            </form>
-            {process.env.AUTH_GITHUB_ID && process.env.AUTH_GITHUB_SECRET && (
-              <form
-                action={async () => {
-                  "use server";
-                  await signIn("github", { redirectTo: "/" });
-                }}
-                className="flex items-center gap-1 border border-slate-500 font-semibold bg-slate-50 px-2 py-1.5 rounded-md hover:bg-slate-200 duration-300 ease-in-out"
-              >
-                <Image src={githubImage} alt="githubImage" className="w-8" />
-                <button type="submit">Signin with Github</button>
-              </form>
-            )}
+    <Container className="py-16 lg:py-24 flex flex-col items-center justify-center">
+      <div className="w-full max-w-[500px] rounded-card border border-lineSoft bg-surface p-8 sm:p-10">
+        <Image
+          src="/techage-logo.svg"
+          alt="TechAge logo"
+          width={104}
+          height={104}
+          className="mx-auto h-[104px] w-[104px]"
+        />
+        <h1 className="mt-5 text-center text-[28px] font-medium leading-tight text-ink">
+          Sign in to TechAge
+        </h1>
+        {(googleEnabled || githubEnabled) && (
+          <div className="mb-6 mt-6">
+            <h2 className="text-sm font-medium text-inkMuted">OAuth sign in</h2>
+            <div className="flex flex-wrap items-center gap-3 mt-3">
+              {googleEnabled && (
+                <form
+                  action={async () => {
+                    "use server";
+                    await signIn("google", { redirectTo: "/" });
+                  }}
+                  className="flex items-center gap-2 border border-line bg-surface px-4 py-2.5 rounded-btn text-sm font-medium text-ink hover:border-ink hoverEffect"
+                >
+                  <Image src={googleImage} alt="googleImage" className="w-8" />
+                  <button type="submit">Signin with Google</button>
+                </form>
+              )}
+              {githubEnabled && (
+                <form
+                  action={async () => {
+                    "use server";
+                    await signIn("github", { redirectTo: "/" });
+                  }}
+                  className="flex items-center gap-2 border border-line bg-surface px-4 py-2.5 rounded-btn text-sm font-medium text-ink hover:border-ink hoverEffect"
+                >
+                  <Image src={githubImage} alt="githubImage" className="w-8" />
+                  <button type="submit">Signin with Github</button>
+                </form>
+              )}
+            </div>
           </div>
-        </div>
-        <SignInForm />
+        )}
+        <SignInForm
+          demoEnabled={demoEnabled}
+          demoEmails={demoEmails}
+          oauthEnabled={googleEnabled || githubEnabled}
+        />
       </div>
     </Container>
   );

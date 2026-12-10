@@ -1,17 +1,18 @@
 import React from "react";
 import { twMerge } from "tailwind-merge";
-interface Props {
+interface Props extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   children: React.ReactNode;
   className?: string;
 }
 
-const Button = ({ children, className }: Props) => {
+const Button = ({ children, className, ...props }: Props) => {
   return (
     <button
       className={twMerge(
-        "bg-lightOrange text-base text-white hover:bg-darkOrange hoverEffect md:px-8 md:py-3 rounded-full font-semibold",
+        "bg-ink text-sm text-white hover:bg-ink/80 hoverEffect px-6 py-2.5 rounded-btn font-medium disabled:opacity-50 disabled:cursor-not-allowed",
         className
       )}
+      {...props}
     >
       {children}
     </button>

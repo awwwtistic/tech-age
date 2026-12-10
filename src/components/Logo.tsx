@@ -1,19 +1,31 @@
+import Image from "next/image";
 import Link from "next/link";
 import React from "react";
 import { twMerge } from "tailwind-merge";
 
 const Logo = ({ className }: { className?: string }) => {
   return (
-    <Link href={"/"}>
-      <h1
+    <Link
+      href={"/"}
+      aria-label="TechAge home"
+      className="inline-flex items-center gap-2.5 shrink-0"
+    >
+      <Image
+        src="/techage-mark.svg"
+        alt="TechAge logo"
+        width={40}
+        height={40}
+        priority
+        className="h-10 w-10"
+      />
+      <span
         className={twMerge(
-          "text-2xl text-accent hover:text-darkOrange font-bold uppercase relative group overflow-hidden duration-300",
+          "text-[22px] leading-none font-extrabold tracking-tight text-ink",
           className
         )}
       >
-        Tech Age
-        <span className="absolute w-full h-px bg-darkOrange inline-block left-0 bottom-0 -translate-x-[110%] group-hover:translate-x-0 duration-300" />
-      </h1>
+        Tech<span className="text-brandBlue">Age</span>
+      </span>
     </Link>
   );
 };

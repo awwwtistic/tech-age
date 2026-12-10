@@ -7,17 +7,16 @@ import { navBarList } from "@/constants";
 
 interface Props {
   signedIn: boolean;
-  isAdmin: boolean;
 }
 
-const MobileNav = ({ signedIn, isAdmin }: Props) => {
+const MobileNav = ({ signedIn }: Props) => {
   const [open, setOpen] = useState(false);
 
   const links = [
     ...navBarList,
     { title: signedIn ? "Dashboard" : "Sign in", link: signedIn ? "/dashboard" : "/signin" },
     ...(signedIn ? [{ title: "Orders", link: "/orders" }] : []),
-    ...(isAdmin ? [{ title: "Studio", link: "/studio" }] : []),
+    // Studio link intentionally hidden (see Header.tsx).
   ];
 
   return (
@@ -26,18 +25,18 @@ const MobileNav = ({ signedIn, isAdmin }: Props) => {
         onClick={() => setOpen((prev) => !prev)}
         aria-label="Toggle navigation menu"
         aria-expanded={open}
-        className="flex items-center justify-center w-8 h-6 cursor-pointer text-2xl"
+        className="flex items-center justify-center w-9 h-9 cursor-pointer text-2xl text-ink"
       >
         {open ? <HiX /> : <HiMenuAlt2 />}
       </button>
       {open && (
-        <nav className="absolute right-0 top-10 w-48 z-50 flex flex-col py-2 bg-white border border-lightText/20 rounded-md shadow-lg">
+        <nav className="absolute right-0 top-11 w-52 z-50 flex flex-col py-2 bg-surface border border-lineSoft rounded-card shadow-float">
           {links.map((item) => (
             <Link
               href={item.link}
               key={item.link}
               onClick={() => setOpen(false)}
-              className="px-4 py-2 text-base font-semibold hover:text-darkOrange duration-300"
+              className="px-4 py-2.5 text-sm font-medium text-ink hover:text-brandRed hoverEffect"
             >
               {item.title}
             </Link>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" role="img" aria-labelledby="title">
+  <title id="title">TechAge</title>
+  <circle cx="240" cy="240" r="232" fill="#17479d"/>
+  <g fill="none" stroke="#ffffff" stroke-width="34" stroke-linecap="butt" stroke-linejoin="miter">
+    <path d="M246 116 L338 292"/>
+    <path d="M246 116 L170 250"/>
+    <path d="M202 292 H338"/>
+    <path d="M128 206 H264"/>
+    <path d="M206 206 L158 292"/>
+  </g>
+  <text x="240" y="378" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="74" font-weight="800" letter-spacing="-2" fill="#ffffff">TechAge</text>
+</svg>

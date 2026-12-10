@@ -9,14 +9,48 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        lightOrange: "#FE6E44",
-        darkOrange: "rgb(255,77,17)",
-        lightText: "#888888",
+        // Huawei consumer-inspired palette (see plan / OpenDesignMD consumer-huawei)
+        ink: "#000000",
+        inkMuted: "#666666",
+        inkSubtle: "#7F7F7F",
+        canvas: "#F1F3F5",
+        surface: "#FFFFFF",
+        brandRed: "#CE0E2D",
+        brandBlue: "#17479D",
+        line: "#B2B2B2",
+        lineSoft: "#E4E8EC",
+        // Legacy aliases remapped to the new palette to minimise churn.
+        lightOrange: "#000000",
+        darkOrange: "#CE0E2D",
+        lightText: "#666666",
         accent: "#000000",
         accentWhite: "#FFFFFF",
-        lightRed: "#EF3636",
-        lightGreen: "#41CE09",
-        bgLight: "#F5F5F5",
+        lightRed: "#CE0E2D",
+        lightGreen: "#000000",
+        bgLight: "#F1F3F5",
+      },
+      fontFamily: {
+        sans: [
+          "var(--font-manrope)",
+          "Manrope",
+          "-apple-system",
+          "BlinkMacSystemFont",
+          '"Segoe UI"',
+          "Roboto",
+          "Helvetica",
+          "Arial",
+          "sans-serif",
+        ],
+      },
+      borderRadius: {
+        btn: "4px",
+        card: "2px",
+      },
+      maxWidth: {
+        shell: "1440px",
+      },
+      boxShadow: {
+        float: "0px 4px 20px rgba(0,0,0,0.12)",
       },
     },
   },

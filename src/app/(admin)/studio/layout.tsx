@@ -1,8 +1,8 @@
 import "../../globals.css";
 
 export const metadata = {
-  title: "Tech Age Admin",
-  description: "Content studio for the Tech Age store",
+  title: "TechAge Admin",
+  description: "Content studio for the TechAge store",
 };
 
 export default function RootLayout({

@@ -42,7 +42,7 @@ const CartItem = ({ item, cart }: Props) => {
     }
   };
   return (
-    <div className="w-full grid grid-cols-5 mb-4 border py-2">
+    <div className="w-full grid grid-cols-5 border-b border-lineSoft last:border-b-0 py-2">
       <div className="flex col-span-5 md:col-span-2 items-center gap-4 ml-4">
         <ImCross
           onClick={() => {
@@ -51,13 +51,13 @@ const CartItem = ({ item, cart }: Props) => {
               `${item?.title.substring(0, 12)}... deleted from cart`
             );
           }}
-          className="text-primeColor hover:text-red-500 cursor-pointer duration-300"
+          className="text-inkSubtle hover:text-brandRed cursor-pointer hoverEffect"
         />
         <Link href={`/product/${item?.slug?.current}`}>
           {item?.image ? (
             <Image
               src={urlFor(item.image).url()}
-              alt="product image"
+              alt={item?.title}
               width={200}
               height={200}
               className="w-32 h-32 object-contain"
@@ -66,7 +66,7 @@ const CartItem = ({ item, cart }: Props) => {
             <div className="w-32 h-32 bg-bgLight" />
           )}
         </Link>
-        <h1 className="font-semibold">{item?.title.substring(0, 20)}</h1>
+        <h1 className="font-medium text-ink">{item?.title.substring(0, 20)}</h1>
       </div>
       <div className="col-span-5 md:col-span-3 flex items-center justify-between py-4 md:py-0 px-4 lg:px-0">
         <p className="flex w-1/3 items-center text-lg font-semibold">
@@ -75,7 +75,7 @@ const CartItem = ({ item, cart }: Props) => {
         <div className="flex w-1/3 items-center gap-6 text-lg">
           <span
             onClick={handleMinus}
-            className="w-6 h-6 bg-gray-100 text-sm flex items-center justify-center hover:bg-darkOrange/10 cursor-pointer border-[1px] border-gray-300 hover:border-darkOrange hoverEffect"
+            className="w-7 h-7 bg-surface text-sm text-inkMuted flex items-center justify-center hover:border-ink hover:text-ink cursor-pointer border border-line hoverEffect rounded-btn"
           >
             <FaMinus />
           </span>
@@ -85,12 +85,12 @@ const CartItem = ({ item, cart }: Props) => {
               dispatch(increaseQuantity(item?._id));
               toast.success("Product added successfully");
             }}
-            className="w-6 h-6 bg-gray-100 text-sm flex items-center justify-center hover:bg-darkOrange/10 cursor-pointer border-[1px] border-gray-300 hover:border-darkOrange hoverEffect"
+            className="w-7 h-7 bg-surface text-sm text-inkMuted flex items-center justify-center hover:border-ink hover:text-ink cursor-pointer border border-line hoverEffect rounded-btn"
           >
             <FaPlus />
           </span>
         </div>
-        <div className="w-1/3 flex items-center font-titleFont font-bold text-lg">
+        <div className="w-1/3 flex items-center font-medium text-lg text-ink">
           <FormattedPrice amount={item.quantity * item.price} />
         </div>
       </div>

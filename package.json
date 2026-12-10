@@ -6,7 +6,13 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "seed:assets": "node scripts/prepare-seed-assets.mjs",
+    "seed:sanity": "node scripts/seed-sanity.mjs",
+    "seed:orders": "node scripts/seed-orders.mjs",
+    "seed:rules": "node scripts/deploy-firestore-rules.mjs",
+    "seed:verify": "node scripts/verify-seed.mjs",
+    "seed": "node scripts/prepare-seed-assets.mjs && node scripts/seed-sanity.mjs"
   },
   "dependencies": {
     "@reduxjs/toolkit": "^2.14.0",

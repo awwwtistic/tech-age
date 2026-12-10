@@ -7,7 +7,7 @@ import React from "react";
 const OrdersPage = async () => {
   await validateSession();
   return (
-    <Container className="py-10">
+    <Container className="py-10 lg:py-14">
       <Title>Your Orders</Title>
       <Orders />
     </Container>

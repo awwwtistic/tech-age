@@ -70,7 +70,7 @@ const Orders = () => {
           {Array.from({ length: 3 }).map((_, i) => (
             <div
               key={i}
-              className="w-full py-20 rounded-md shrink-0 animate-pulse bg-zinc-400"
+              className="w-full py-20 rounded-card shrink-0 animate-pulse bg-lineSoft"
             />
           ))}
         </div>
@@ -81,7 +81,7 @@ const Orders = () => {
               <div key={item?.id}>
                 <Card
                   className={
-                    expandedOrderId === item.id ? "border-darkOrange/30" : ""
+                    expandedOrderId === item.id ? "ring-1 ring-ink/30" : ""
                   }
                 >
                   <CardHeader>
@@ -95,17 +95,17 @@ const Orders = () => {
                   <CardContent>
                     <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
                       <div>
-                        <p className="text-sm font-medium text-black/60">
+                        <p className="text-sm font-medium text-inkMuted">
                           Total Amount
                         </p>
 
                         <FormattedPrice
                           amount={item?.value?.amount}
-                          className="text-lg font-semibold"
+                          className="text-lg font-medium text-ink"
                         />
                       </div>
                       <div>
-                        <p className="text-sm font-medium text-black/60">
+                        <p className="text-sm font-medium text-inkMuted">
                           Payment Status
                         </p>
                         <Badge variant="success">Paid</Badge>

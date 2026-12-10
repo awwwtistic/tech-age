@@ -7,7 +7,7 @@ import { PiChats } from "react-icons/pi";
 const data = [
   {
     title: "Free delivery",
-    description: "When ordering above $500",
+    description: "Fast delivery across Mumbai",
     icon: <GoRocket />,
   },
   {
@@ -29,16 +29,16 @@ const data = [
 
 const Facilities = () => {
   return (
-    <div className="py-10 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-5">
+    <div className="py-14 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
       {data?.map((item) => (
         <div
           key={item?.title}
           className="flex flex-col sm:flex-row items-center gap-3"
         >
-          <span className="text-3xl text-lightOrange">{item?.icon}</span>
+          <span className="text-[28px] text-ink">{item?.icon}</span>
           <div className="text-center sm:text-left">
-            <h2 className="uppercase font-bold">{item?.title}</h2>
-            <p className="text-sm text-lightText">{item?.description}</p>
+            <h2 className="uppercase text-sm font-bold tracking-wide">{item?.title}</h2>
+            <p className="text-sm text-inkMuted">{item?.description}</p>
           </div>
         </div>
       ))}

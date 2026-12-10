@@ -11,10 +11,10 @@ const SideBar = async () => {
     <div className="fixed top-60 right-2 z-20 flex flex-col gap-2">
       <Link
         href={session?.user ? "/dashboard" : "/signin"}
-        className="bg-accentWhite w-16 h-[70px] rounded-md flex flex-col gap-1 text-accent justify-center items-center shadow-sm shadow-lightGreen overflow-x-hidden group cursor-pointer"
+        className="bg-surface w-16 h-[70px] rounded-card flex flex-col gap-1 text-ink justify-center items-center shadow-float overflow-x-hidden group cursor-pointer border border-lineSoft"
       >
         <div className="flex justify-center items-center">
-          {session?.user ? (
+          {session?.user?.image ? (
             <Image
               src={session?.user?.image as string}
               alt="user image"
@@ -26,7 +26,7 @@ const SideBar = async () => {
             <MdSwitchAccount className="text-2xl -translate-x-12 group-hover:translate-x-3 transition-transform duration-200" />
           )}
 
-          {session?.user ? (
+          {session?.user?.image ? (
             <Image
               src={session?.user?.image as string}
               alt="user image"
@@ -38,7 +38,7 @@ const SideBar = async () => {
             <MdSwitchAccount className="text-2xl -translate-x-3 group-hover:translate-x-12 transition-transform duration-200" />
           )}
         </div>
-        <p className="text-xs font-semibold">Profile</p>
+        <p className="text-xs font-medium">Profile</p>
       </Link>
       <SideBarCartIcon />
     </div>

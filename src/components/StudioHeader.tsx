@@ -5,17 +5,17 @@ import Logo from "./Logo";
 const StudioHeader = (props) => {
   return (
     <div>
-      <div className="p-5 bg-black text-gray-100 flex items-center justify-between">
+      <div className="flex items-center justify-between bg-ink p-5 text-white">
         <Link
           href={"/"}
-          className="flex items-center gap-3 font-semibold hover:text-blue-600 duration-200"
+          className="flex items-center gap-3 font-medium hover:text-white duration-200 text-white/80"
         >
           <IoReturnDownBack className="text-2xl" /> Go to Website
         </Link>
 
         <Logo className="text-white" />
         <p className="hidden md:inline-flex text-sm">
-          Admin Studio for SHOPPERS Online Shopping
+          Admin Studio for TechAge
         </p>
       </div>
       {props.renderDefault(props)}

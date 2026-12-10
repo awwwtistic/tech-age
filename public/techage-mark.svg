@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-labelledby="title">
+  <title id="title">TechAge mark</title>
+  <circle cx="120" cy="120" r="116" fill="#17479d"/>
+  <g fill="none" stroke="#ffffff" stroke-width="17" stroke-linecap="butt" stroke-linejoin="miter">
+    <path d="M123 58 L169 146"/>
+    <path d="M123 58 L85 125"/>
+    <path d="M101 146 H169"/>
+    <path d="M64 103 H132"/>
+    <path d="M103 103 L79 146"/>
+  </g>
+</svg>

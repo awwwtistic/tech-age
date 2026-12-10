@@ -1,0 +1,19 @@
+rules_version = '2';
+
+// DEMO ONLY.
+// The storefront reads orders from the browser with the Firebase client SDK,
+// while authentication is handled by NextAuth (not Firebase Auth). Firestore
+// rules therefore cannot scope reads to request.auth.uid, and these demo rules
+// leave the orders subcollection readable/deletable by anyone who knows the
+// project ID. Do not use these rules for real customer data.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{email}/orders/{orderId} {
+      allow read, delete: if true;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -6,10 +6,11 @@ interface Props {
 }
 
 const FormattedPrice = ({ amount, className }: Props) => {
-  const priceFormat = new Number(amount).toLocaleString("en-US", {
-    currency: "USD",
+  const priceFormat = new Number(amount).toLocaleString("en-IN", {
+    currency: "INR",
     style: "currency",
-    minimumFractionDigits: 2,
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 0,
   });
 
   return <span className={twMerge("text-base", className)}>{priceFormat}</span>;

@@ -4,8 +4,6 @@ import Stripe from "stripe";
 
 export const POST = async (request: NextRequest) => {
   try {
-    const stripe = new Stripe(process.env.STRIPE_SECRET_KEY as string);
-
     const { items, email } = await request.json();
 
     if (!Array.isArray(items) || items.length === 0) {
@@ -15,10 +13,29 @@ export const POST = async (request: NextRequest) => {
       );
     }
 
+    const origin = request.headers.get("origin") ?? request.nextUrl.origin;
+
+    // Demo mode: skip Stripe and go straight to the success page, which saves
+    // the order through /api/saveorder.
+    if (process.env.DEMO_CHECKOUT === "true") {
+      return NextResponse.json({
+        url: `${origin}/success/?session_id=demo_${Date.now().toString(36)}`,
+      });
+    }
+
+    if (!process.env.STRIPE_SECRET_KEY) {
+      return NextResponse.json(
+        { error: "Stripe is not configured" },
+        { status: 500 }
+      );
+    }
+
+    const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
+
     const extractingItems = items.map((item: ProductData) => ({
       quantity: item?.quantity,
       price_data: {
-        currency: "usd",
+        currency: "inr",
         unit_amount: Math.round(item.price * 100),
         product_data: {
           name: item?.title,
@@ -26,7 +43,6 @@ export const POST = async (request: NextRequest) => {
         },
       },
     }));
-    const origin = request.headers.get("origin") ?? request.nextUrl.origin;
 
     const session = await stripe.checkout.sessions.create({
       payment_method_types: ["card"],
