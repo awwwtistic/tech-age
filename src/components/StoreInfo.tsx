@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { MdAccessTime, MdLocationOn, MdPhone, MdStar } from "react-icons/md";
 import { businessInfo } from "@/constants";
 
