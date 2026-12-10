@@ -99,7 +99,7 @@ initializeApp({ credential: cert(serviceAccount) });
 const db = getFirestore();
 
 const sanity = createClient({
-  projectId: process.env.NEXT_PUBLIC_SANITY_PROJECT_ID || "j94y52pu",
+  projectId: process.env.NEXT_PUBLIC_SANITY_PROJECT_ID || "lhplqcte",
   dataset: process.env.NEXT_PUBLIC_SANITY_DATASET || "production",
   apiVersion: process.env.NEXT_PUBLIC_SANITY_API_VERSION || "2024-10-10",
   useCdn: false,

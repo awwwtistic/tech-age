@@ -43,7 +43,7 @@ function loadEnv() {
 
 loadEnv();
 
-const projectId = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID || "j94y52pu";
+const projectId = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID || "lhplqcte";
 const dataset = process.env.NEXT_PUBLIC_SANITY_DATASET || "production";
 const apiVersion = process.env.NEXT_PUBLIC_SANITY_API_VERSION || "2024-10-10";
 const token =
